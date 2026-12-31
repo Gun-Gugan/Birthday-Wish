@@ -309,13 +309,20 @@ body {
   overflow: hidden;
 }
 
+.sheet-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  transform: translateZ(2px);
+  pointer-events: none;
+}
+
 .sheet {
   position: absolute;
   left: 5%;
   right: 5%;
   top: 7%;
   bottom: 6%;
-  z-index: 1;
   border-radius: 3px;
   background:
     var(--paper-grain),
@@ -345,12 +352,19 @@ body {
   text-transform: uppercase;
 }
 
+.front-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform: translateZ(4px);
+  pointer-events: none;
+}
+
 .front {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 2;
   border-radius: 5px;
   pointer-events: none;
   filter: drop-shadow(0 -1px 2px rgba(0, 0, 0, 0.12));
@@ -437,7 +451,8 @@ body {
   position: absolute;
   bottom: 0.75rem;
   right: 0.85rem;
-  z-index: 3;
+  z-index: 5;
+  transform: translateZ(5px);
   width: 2.25rem;
   height: 2.65rem;
   border: 1px dashed rgba(140, 106, 56, 0.5);

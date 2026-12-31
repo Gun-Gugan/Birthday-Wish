@@ -183,39 +183,43 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
         >
           <span className="env-inner" aria-hidden="true" />
 
-          {/* Rising invitation sheet inside envelope */}
-          <motion.span
-            ref={sheet}
-            className="sheet"
-            style={{ visibility: lifted ? "hidden" : "visible" }}
-            animate={{ y: go ? "-68%" : peek ? "-28%" : 0 }}
-            transition={{ delay: go ? 1.55 : 0.45, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <span className="sheet-mark">My Rarest One</span>
-          </motion.span>
+          {/* Rising invitation sheet inside envelope (wrapped so translateZ never resets) */}
+          <span className="sheet-layer">
+            <motion.span
+              ref={sheet}
+              className="sheet"
+              style={{ visibility: lifted ? "hidden" : "visible" }}
+              animate={{ y: go ? "-68%" : peek ? "-42%" : 0 }}
+              transition={{ delay: go ? 1.55 : 0.45, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <span className="sheet-mark">My Rarest One</span>
+            </motion.span>
+          </span>
 
           {/* Front cotton-rag pocket folds */}
-          <svg className="front" viewBox="0 0 300 200" aria-hidden="true">
-            <defs>
-              <linearGradient id="leftFold" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stopColor="#efe4cd" />
-                <stop offset="100%" stopColor="#dcc9a7" />
-              </linearGradient>
-              <linearGradient id="rightFold" x1="100%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#ebdec4" />
-                <stop offset="100%" stopColor="#d7c29e" />
-              </linearGradient>
-              <linearGradient id="bottomFold" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="#f8f0df" />
-                <stop offset="55%" stopColor="#ebdec5" />
-                <stop offset="100%" stopColor="#d9c4a1" />
-              </linearGradient>
-            </defs>
-            <path d="M0 0 L150 110 L0 200 Z" fill="url(#leftFold)" />
-            <path d="M300 0 L150 110 L300 200 Z" fill="url(#rightFold)" />
-            <path d="M0 200 L150 96 L300 200 Z" fill="url(#bottomFold)" stroke="#c3aa82" strokeWidth="1" />
-            <path d="M0 200 L150 97 L300 200" fill="none" stroke="rgba(255,252,244,0.65)" strokeWidth="0.8" />
-          </svg>
+          <span className="front-layer" aria-hidden="true">
+            <svg className="front" viewBox="0 0 300 200">
+              <defs>
+                <linearGradient id="leftFold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#efe4cd" />
+                  <stop offset="100%" stopColor="#dcc9a7" />
+                </linearGradient>
+                <linearGradient id="rightFold" x1="100%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#ebdec4" />
+                  <stop offset="100%" stopColor="#d7c29e" />
+                </linearGradient>
+                <linearGradient id="bottomFold" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#f8f0df" />
+                  <stop offset="55%" stopColor="#ebdec5" />
+                  <stop offset="100%" stopColor="#d9c4a1" />
+                </linearGradient>
+              </defs>
+              <path d="M0 0 L150 110 L0 200 Z" fill="url(#leftFold)" />
+              <path d="M300 0 L150 110 L300 200 Z" fill="url(#rightFold)" />
+              <path d="M0 200 L150 96 L300 200 Z" fill="url(#bottomFold)" stroke="#c3aa82" strokeWidth="1" />
+              <path d="M0 200 L150 97 L300 200" fill="none" stroke="rgba(255,252,244,0.65)" strokeWidth="0.8" />
+            </svg>
+          </span>
 
           {/* Vintage corner postmark */}
           <span className="env-stamp" aria-hidden="true">09<br />JAN</span>
@@ -223,8 +227,8 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
           {/* Top beveled flap with 3D unfold */}
           <motion.span
             className="flap-wrap"
-            animate={{ rotateX: opening ? 180 : 0, zIndex: opening ? 0 : 4 }}
-            transition={{ delay: 0.45, duration: 1.05, ease: [0.42, 0, 0.25, 1], zIndex: { delay: 0.85 } }}
+            animate={{ rotateX: opening ? 180 : 0, zIndex: opening ? 0 : 8, z: opening ? -2 : 6 }}
+            transition={{ delay: 0.45, duration: 1.05, ease: [0.42, 0, 0.25, 1], zIndex: { delay: 0.8 }, z: { delay: 0.45, duration: 0.4 } }}
           >
             <svg className="flap-face" viewBox="0 0 300 116" preserveAspectRatio="none" aria-hidden="true">
               <defs>
