@@ -89,7 +89,7 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
     <motion.main
       animate={{ opacity: lifted ? 0 : 1 }}
       transition={{ duration: 1.15 }}
-      className="min-h-screen flex flex-col items-center justify-center gap-7 px-5 py-12 text-center overflow-hidden"
+      className={`min-h-screen flex flex-col items-center justify-center ${peek ? "gap-3 py-6" : "gap-7 py-12"} px-5 text-center overflow-hidden`}
     >
       <AnimatePresence mode="wait">
         {!peek ? (
@@ -113,26 +113,26 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
             animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
             transition={{ delay: 0.25, type: "spring", duration: 1.15, bounce: 0.24 }}
           >
-            <p className="engraved text-[0.65rem] text-[#8f6b32] mb-3">Sealed Until Your Day</p>
-            <div className="hairline mx-auto mb-5" />
-            <p className="italic text-[1.18rem] leading-[1.68] text-[#2f2035]">
+            <p className="engraved text-[0.65rem] text-[#8f6b32] mb-2">Sealed Until Your Day</p>
+            <div className="hairline mx-auto mb-3.5" />
+            <p className="italic text-[1.06rem] sm:text-[1.16rem] leading-[1.58] text-[#2f2035]">
               I didn’t forget your birthday. How could I? Some surprises deserve their perfect moment, so wait for your day. I’ve kept a piece of my heart in here, so kindly wait until the timer ends.
             </p>
-            <p className="italic text-[1.08rem] text-right mt-4 text-[#7a2138]">— Your best friend, Guganraj</p>
+            <p className="italic text-[0.98rem] sm:text-[1.06rem] text-right mt-3 text-[#7a2138]">— Your best friend, Guganraj</p>
 
-            <div className="mt-6 pt-5 border-t border-[#b08b49]/30 flex justify-center gap-5" role="timer">
+            <div className="mt-4 pt-3.5 border-t border-[#b08b49]/30 flex justify-center gap-4 sm:gap-5" role="timer">
               {time.map(([n, label]) => (
-                <div key={label} className="min-w-[3.1rem]">
+                <div key={label} className="min-w-[2.85rem]">
                   <motion.span
                     key={n}
                     initial={{ opacity: 0.5, y: -4 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.25 }}
-                    className="block text-[1.95rem] leading-none font-medium tabular-nums text-[#2a1e2e]"
+                    className="block text-[1.65rem] sm:text-[1.9rem] leading-none font-medium tabular-nums text-[#2a1e2e]"
                   >
                     {String(n).padStart(2, "0")}
                   </motion.span>
-                  <span className="engraved text-[0.58rem] text-[#8f6b32] block mt-1.5">{label}</span>
+                  <span className="engraved text-[0.54rem] text-[#8f6b32] block mt-1">{label}</span>
                 </div>
               ))}
             </div>
@@ -140,7 +140,7 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
         )}
       </AnimatePresence>
 
-      <div className="env-stage my-2">
+      <div className={`env-stage ${peek ? "mt-8 mb-0 p-4" : "my-2"}`}>
         <motion.span
           className="halo"
           animate={{ scale: [1, 1.14, 1], opacity: [0.45, 0.78, 0.45] }}
@@ -170,7 +170,7 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
             go
               ? { rotate: [0, -8, -4], scale: [1, 1.04, 1.06], y: 34 }
               : peek
-                ? { scale: 0.82, y: 6, rotate: -4 }
+                ? { scale: 0.68, y: 12, rotate: -3 }
                 : { y: [0, -9, 0], rotate: [-1.2, 1.2, -1.2] }
           }
           transition={
