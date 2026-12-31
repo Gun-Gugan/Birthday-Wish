@@ -252,14 +252,16 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
           <span className="env-grain-overlay" aria-hidden="true" />
           <span className="env-sheen" aria-hidden="true" />
 
-          {/* Sculpted crimson wax seal */}
-          <motion.span
-            className="wax"
-            animate={opening ? { scale: [1, 1.28, 0], rotate: 24, opacity: [1, 1, 0] } : { scale: 1 }}
-            transition={opening ? { duration: 0.65, ease: "easeInOut" } : { duration: 0 }}
-          >
-            <WaxSeal />
-          </motion.span>
+          {/* Sculpted crimson wax seal — wrapped so Framer Motion never overrides translateZ */}
+          <span className="wax-layer">
+            <motion.span
+              className="wax"
+              animate={opening ? { scale: [1, 1.28, 0], rotate: 24, opacity: [1, 1, 0] } : { scale: 1 }}
+              transition={opening ? { duration: 0.65, ease: "easeInOut" } : { duration: 0 }}
+            >
+              <WaxSeal />
+            </motion.span>
+          </span>
         </motion.button>
 
         {opening &&

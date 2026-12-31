@@ -405,6 +405,14 @@ body {
   transform: rotateX(180deg) translateZ(0.2px);
 }
 
+.wax-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  transform: translateZ(12px);
+  pointer-events: none;
+}
+
 /* Sculpted glossy crimson wax seal */
 .wax {
   position: absolute;
@@ -414,8 +422,6 @@ body {
   height: 4.1rem;
   margin-left: -2.05rem;
   margin-top: -1.85rem;
-  z-index: 10;
-  transform: translateZ(6px);
   display: grid;
   place-items: center;
   pointer-events: none;
