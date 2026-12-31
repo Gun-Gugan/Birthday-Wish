@@ -97,7 +97,7 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
             key="intro"
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: go ? 0 : 1, y: go ? -22 : 0 }}
-            exit={{ opacity: 0, y: -12 }}
+            exit={{ opacity: 0, y: -10, transition: { duration: 0.35 } }}
             transition={{ duration: 0.75 }}
             className="flex flex-col items-center gap-2"
           >
@@ -109,9 +109,9 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
             key="peek-note"
             className="note"
             role="status"
-            initial={{ opacity: 0, y: 120, scale: 0.45, rotate: -6 }}
+            initial={{ opacity: 0, y: 80, scale: 0.55, rotate: -4 }}
             animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
-            transition={{ delay: 0.85, type: "spring", duration: 1.5, bounce: 0.22 }}
+            transition={{ delay: 0.25, type: "spring", duration: 1.15, bounce: 0.24 }}
           >
             <p className="engraved text-[0.65rem] text-[#8f6b32] mb-3">Sealed Until Your Day</p>
             <div className="hairline mx-auto mb-5" />
@@ -188,8 +188,8 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
             ref={sheet}
             className="sheet"
             style={{ visibility: lifted ? "hidden" : "visible" }}
-            animate={{ y: go ? "-68%" : peek ? "-12%" : 0 }}
-            transition={{ delay: go ? 1.55 : 0.7, duration: 1.35, ease: [0.22, 1, 0.36, 1] }}
+            animate={{ y: go ? "-68%" : peek ? "-28%" : 0 }}
+            transition={{ delay: go ? 1.55 : 0.45, duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
           >
             <span className="sheet-mark">My Rarest One</span>
           </motion.span>
