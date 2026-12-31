@@ -227,6 +227,7 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
           {/* Top beveled flap with 3D unfold */}
           <motion.span
             className="flap-wrap"
+            initial={{ rotateX: 0, zIndex: 8, z: 6 }}
             animate={{ rotateX: opening ? 180 : 0, zIndex: opening ? 0 : 8, z: opening ? -2 : 6 }}
             transition={{ delay: 0.45, duration: 1.05, ease: [0.42, 0, 0.25, 1], zIndex: { delay: 0.8 }, z: { delay: 0.45, duration: 0.4 } }}
           >
