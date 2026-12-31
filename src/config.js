@@ -23,7 +23,7 @@ export const CHAPTER_LIST = Object.entries(CHAPTERS).map(([idx, meta]) => ({
 
 // Envelope stays sealed until this local time (Jan 9, 2027 12:00 AM)
 export const UNLOCK = new Date(2027, 0, 9, 0, 0, 0).getTime();
-export const TIMER_ON = false; // Set back to true before sharing
+export const TIMER_ON = true;
 
 // Phone number for the final birthday call button
 export const PHONE = "+919344107990";
