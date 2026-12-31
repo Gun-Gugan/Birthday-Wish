@@ -102,7 +102,7 @@ export default function Envelope({ onOpen, lifted, onStartAudio }) {
             className="flex flex-col items-center gap-2"
           >
             <p className="engraved text-[0.7rem] text-[#d9be88]/75">A private keepsake</p>
-            <p className="script text-5xl sm:text-6xl">For my rarest one…</p>
+            <p className="script text-[clamp(2.5rem,11vw,4rem)] whitespace-nowrap">For my rarest one…</p>
           </motion.div>
         ) : (
           <motion.div
